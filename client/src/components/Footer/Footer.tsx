@@ -14,7 +14,7 @@ export function Footer() {
   };
 
   return (
-    <footer className="footer">
+    <footer className="footer dusk">
       <p className="footer__title">A Little Universe for Rajalaxmi</p>
       <div className="footer__actions">
         <button type="button" onClick={() => scrollToSection('home')}>

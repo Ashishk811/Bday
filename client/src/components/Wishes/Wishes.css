@@ -12,7 +12,7 @@
 
 .wishes__wish {
   max-width: 22ch;
-  color: var(--gold);
+  color: var(--accent);
   font-family: var(--font-display);
   font-size: clamp(1.6rem, 3vw, 2.3rem);
   line-height: 1.2;
@@ -22,6 +22,16 @@
 .wishes__count {
   margin-top: 0.75rem;
   color: var(--text-soft);
+}
+
+.wishes__window {
+  padding: 1.5rem;
+  border: 2px solid rgb(255 255 255 / 0.75);
+  border-radius: 14rem 14rem 2rem 2rem;
+  background:
+    radial-gradient(70% 45% at 50% 22%, rgb(255 255 255 / 0.22), transparent),
+    linear-gradient(180deg, #7552ae, #8f6dca 60%, #b18fdc);
+  box-shadow: 0 1.8rem 3.5rem var(--shadow);
 }
 
 .wishes__sky {
@@ -65,7 +75,7 @@
   border: 0;
   border-radius: 50%;
   background: transparent;
-  color: var(--lavender);
+  color: #e2d5fa;
 }
 
 .wishes__star svg {
@@ -114,9 +124,9 @@
     display: contents;
   }
 
-  .wishes__sky {
+  .wishes__window {
     order: 2;
-    width: min(21rem, 86%);
+    width: min(22rem, 92%);
     margin-inline: auto;
   }
 
@@ -124,7 +134,7 @@
     gap: 0;
   }
 
-  .wishes__sky {
+  .wishes__window {
     margin-top: 2.5rem;
   }
 

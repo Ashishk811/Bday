@@ -210,7 +210,7 @@ function Gift({ run, still, onOpen, count }: { run: number; still: boolean; onOp
         }}
       >
         <RoundedBox args={[SIZE, BODY, SIZE]} radius={0.05} smoothness={3} position-y={BODY / 2}>
-          <meshStandardMaterial color="#7f5fb5" roughness={0.45} />
+          <meshStandardMaterial color="#e3d3fa" roughness={0.45} />
         </RoundedBox>
         <mesh position-y={BODY + 0.004} rotation-x={-Math.PI / 2}>
           <planeGeometry args={[SIZE - 0.16, SIZE - 0.16]} />
@@ -228,7 +228,7 @@ function Gift({ run, still, onOpen, count }: { run: number; still: boolean; onOp
         ))}
         <group ref={lid} position-y={BODY + 0.02}>
           <RoundedBox args={[SIZE + 0.16, 0.34, SIZE + 0.16]} radius={0.05} smoothness={3} position-y={0.05}>
-            <meshStandardMaterial color="#a88bdc" roughness={0.4} />
+            <meshStandardMaterial color="#f3eafe" roughness={0.4} />
           </RoundedBox>
           {[0, Math.PI / 2].map((angle) => (
             <mesh key={angle} rotation-y={angle} position-y={0.05}>

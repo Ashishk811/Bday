@@ -45,7 +45,7 @@
 
 .hero__greeting {
   display: block;
-  color: var(--gold);
+  color: var(--accent);
   font-size: clamp(1.9rem, 3.4vw, 3rem);
 }
 
@@ -55,7 +55,7 @@
   font-size: clamp(3.9rem, 9.2vw, 8.5rem);
   line-height: 0.92;
   letter-spacing: -0.025em;
-  text-shadow: 0 0 3.5rem rgb(36 21 51 / 0.7);
+  text-shadow: 0 0 3.5rem rgb(255 255 255 / 0.8);
 }
 
 .hero__rest {

@@ -54,6 +54,7 @@ export function Wishes() {
           </button>
         </div>
 
+        <div className="wishes__window dusk">
         <div className="wishes__sky" data-complete={complete}>
           <svg className="wishes__lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
             {constellationLines.map(([a, b]) => (
@@ -82,6 +83,7 @@ export function Wishes() {
               <StarShape />
             </button>
           ))}
+        </div>
         </div>
       </div>
     </section>

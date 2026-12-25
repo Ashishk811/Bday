@@ -9,15 +9,15 @@
 .loader__sky {
   position: absolute;
   inset: 0;
-  background: radial-gradient(70% 55% at 50% 42%, #4b3167, var(--plum) 55%, var(--plum-deep));
+  background: radial-gradient(75% 60% at 50% 40%, #f3ecff, #d5c5f5 55%, #b79fe4);
 }
 
 .loader__sky span {
   position: absolute;
-  width: 5px;
+  width: 9px;
   aspect-ratio: 1;
   border-radius: 50%;
-  background: radial-gradient(circle, var(--cream), rgb(232 201 139 / 0.35) 45%, transparent 70%);
+  background: radial-gradient(circle, var(--cream), rgb(255 255 255 / 0.5) 45%, transparent 70%);
   animation: loader-twinkle 4s ease-in-out infinite;
 }
 
@@ -54,16 +54,6 @@
   text-wrap: balance;
 }
 
-.loader__skip {
-  position: absolute;
-  z-index: 2;
-  top: max(1rem, env(safe-area-inset-top));
-  right: 1rem;
-  min-height: 2.75rem;
-  padding: 0.5rem 1.25rem;
-  font-size: 0.95rem;
-}
-
 .loader__light {
   position: absolute;
   top: 50%;
@@ -72,7 +62,7 @@
   aspect-ratio: 1;
   margin: -130vmax;
   border-radius: 50%;
-  background: radial-gradient(circle, var(--cream), var(--pink) 34%, var(--lavender) 52%, transparent 70%);
+  background: radial-gradient(circle, var(--cream), #fff 34%, var(--pink) 52%, transparent 70%);
   opacity: 0;
   transform: scale(0.02);
   pointer-events: none;

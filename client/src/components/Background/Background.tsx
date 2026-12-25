@@ -16,7 +16,7 @@ const hearts = [
   { left: '91%', size: 20, duration: 36, delay: -11 },
 ];
 
-/** A fixed sky behind the whole page. Scrolling moves it from midnight towards first light. */
+/** A fixed sky behind the whole page. Scrolling moves it from cool lavender towards a pink first light. */
 export function Background() {
   const reduced = useReducedMotionPreference();
   const webgl = useMemo(supportsWebGL, []);

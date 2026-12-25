@@ -29,7 +29,7 @@ for (const { id, file } of found) {
   const { data, info } = await sharp(input, { limitInputPixels: false })
     .rotate()
     .resize({ width: 2400, height: 2400, fit: 'inside', withoutEnlargement: true })
-    .flatten({ background: '#241533' })
+    .flatten({ background: '#d3c3f4' })
     .toColourspace('srgb')
     .png({ compressionLevel: 1 })
     .toBuffer({ resolveWithObject: true });

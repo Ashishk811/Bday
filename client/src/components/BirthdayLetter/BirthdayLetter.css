@@ -50,7 +50,7 @@
 
 .note__hint {
   padding-bottom: 0.15rem;
-  border-bottom: 1.5px solid var(--gold);
+  border-bottom: 1.5px solid var(--accent);
   font-size: 1.1rem;
   font-weight: 500;
   transition: opacity 0.3s;
@@ -81,7 +81,7 @@
     radial-gradient(80% 50% at 15% 0%, #fffdf9, transparent),
     linear-gradient(170deg, #fff9f3, #fdf1e6);
   box-shadow:
-    0 2rem 5rem rgb(15 6 26 / 0.5),
+    0 2rem 5rem var(--shadow),
     0 0 4rem rgb(188 167 232 / 0.3);
   color: #3d2856;
   font-family: var(--font-hand);

@@ -74,7 +74,7 @@ export function Hero() {
         </h1>
         <p className="hero__line">Today, a little universe celebrates you.</p>
         <div className="hero__actions">
-          <button type="button" className="button button--gold" onClick={explore}>
+          <button type="button" className="button button--main" onClick={explore}>
             Explore Your Special Day
           </button>
           <button type="button" className="button button--glass hero__candles" onClick={celebrate}>

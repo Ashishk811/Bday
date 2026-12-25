@@ -5,6 +5,8 @@ import { BirthdayLetter } from '../components/BirthdayLetter/BirthdayLetter';
 import { Footer } from '../components/Footer/Footer';
 import { Gallery } from '../components/Gallery/Gallery';
 import { Lightbox } from '../components/Gallery/Lightbox';
+import { GameDialog } from '../components/Games/GameDialog';
+import { Games } from '../components/Games/Games';
 import { Hero } from '../components/Hero/Hero';
 import { Loader } from '../components/Loader/Loader';
 import { MemoryCards } from '../components/MemoryCards/MemoryCards';
@@ -45,12 +47,14 @@ export function BirthdayPage() {
           <MemoryCards />
           <Gallery />
           <BirthdayLetter />
+          <Games />
           <Surprise />
         </main>
         <Footer />
         <MusicPlayer />
       </div>
       <Lightbox />
+      <GameDialog />
     </div>
   );
 }

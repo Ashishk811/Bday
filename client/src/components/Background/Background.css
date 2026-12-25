@@ -4,16 +4,16 @@
   inset: 0;
   overflow: hidden;
   background:
-    radial-gradient(90% 60% at 75% 8%, rgb(73 48 100 / 0.95), transparent 70%),
-    linear-gradient(180deg, var(--plum-deep), var(--plum) 45%, #35204b);
+    radial-gradient(80% 60% at 72% 10%, rgb(246 240 255 / 0.95), transparent 70%),
+    linear-gradient(180deg, #cdbbf2, #d8caf6 50%, #c9b5f0);
 }
 
 .background__dawn {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(120% 55% at 50% 112%, rgb(244 221 235 / 0.5), rgb(188 167 232 / 0.42) 38%, transparent 75%),
-    linear-gradient(180deg, transparent 20%, rgb(73 48 100 / 0.85));
+    radial-gradient(120% 55% at 50% 112%, rgb(255 240 246 / 0.95), rgb(244 221 235 / 0.7) 38%, transparent 75%),
+    linear-gradient(180deg, transparent 20%, rgb(188 167 232 / 0.55));
 }
 
 .background__rays {
@@ -23,7 +23,7 @@
   background: repeating-conic-gradient(
     from 160deg at 62% 0%,
     transparent 0deg,
-    rgb(188 167 232 / 0.075) 5deg,
+    rgb(255 255 255 / 0.3) 5deg,
     transparent 11deg 17deg
   );
   mask-image: radial-gradient(60% 75% at 62% 0%, #000, transparent);
@@ -41,7 +41,7 @@
   width: 34vmax;
   aspect-ratio: 1;
   border-radius: 50%;
-  background: radial-gradient(circle, rgb(188 167 232 / 0.2), transparent 68%);
+  background: radial-gradient(circle, rgb(255 255 255 / 0.42), transparent 68%);
 }
 
 .background__glows span:nth-child(1) {
@@ -52,13 +52,13 @@
 .background__glows span:nth-child(2) {
   top: 38%;
   right: -14%;
-  background: radial-gradient(circle, rgb(244 221 235 / 0.13), transparent 68%);
+  background: radial-gradient(circle, rgb(250 214 233 / 0.55), transparent 68%);
 }
 
 .background__glows span:nth-child(3) {
   bottom: 0;
   left: 22%;
-  background: radial-gradient(circle, rgb(232 201 139 / 0.09), transparent 68%);
+  background: radial-gradient(circle, rgb(255 236 200 / 0.4), transparent 68%);
 }
 
 /* Always present, so the sky has stars even before (or without) WebGL. */
@@ -66,13 +66,13 @@
   position: absolute;
   inset: 0;
   background-image:
-    radial-gradient(1.2px 1.2px at 18% 22%, #fff9f3, transparent),
-    radial-gradient(1px 1px at 63% 12%, #f4ddeb, transparent),
-    radial-gradient(1.4px 1.4px at 82% 58%, #e8c98b, transparent),
-    radial-gradient(1px 1px at 37% 71%, #bca7e8, transparent),
+    radial-gradient(2px 2px at 18% 22%, #ffffff, transparent),
+    radial-gradient(1.6px 1.6px at 63% 12%, #ffffff, transparent),
+    radial-gradient(1.5px 1.5px at 82% 58%, #8a66c4, transparent),
+    radial-gradient(1.3px 1.3px at 37% 71%, #9c7bd2, transparent),
     radial-gradient(1.1px 1.1px at 9% 88%, #fff9f3, transparent);
   background-size: 300px 340px;
-  opacity: 0.55;
+  opacity: 0.8;
 }
 
 .background__canvas {
@@ -83,7 +83,7 @@
 .background__heart {
   position: absolute;
   bottom: -3rem;
-  color: var(--pink);
+  color: #a67fd2;
   opacity: 0;
   animation: rise linear infinite;
 }
@@ -101,7 +101,7 @@
   }
   15%,
   70% {
-    opacity: 0.22;
+    opacity: 0.4;
   }
   100% {
     transform: translate3d(3rem, -115vh, 0) rotate(16deg);

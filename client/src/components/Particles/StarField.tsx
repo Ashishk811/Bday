@@ -38,7 +38,7 @@ const fragmentShader = /* glsl */ `
   }
 `;
 
-const palette = ['#fff9f3', '#fff9f3', '#bca7e8', '#f4ddeb', '#e8c98b'].map((c) => new THREE.Color(c));
+const palette = ['#ffffff', '#ffffff', '#ffffff', '#8a62c6', '#fff0c9'].map((c) => new THREE.Color(c));
 
 function Stars({ count, still }: { count: number; still: boolean }) {
   const material = useRef<THREE.ShaderMaterial>(null);
@@ -51,7 +51,7 @@ function Stars({ count, still }: { count: number; still: boolean }) {
     const color = new Float32Array(count * 3);
     for (let i = 0; i < count; i += 1) {
       position.set([(Math.random() - 0.5) * 20, (Math.random() - 0.5) * 12, -Math.random() * 6], i * 3);
-      size[i] = Math.random() < 0.08 ? 9 + Math.random() * 6 : 2 + Math.random() * 3.5;
+      size[i] = Math.random() < 0.08 ? 13 + Math.random() * 8 : 3.5 + Math.random() * 4.5;
       phase[i] = Math.random() * Math.PI * 2;
       palette[Math.floor(Math.random() * palette.length)]!.toArray(color, i * 3);
     }
@@ -89,7 +89,7 @@ function Stars({ count, still }: { count: number; still: boolean }) {
         uniforms={uniforms}
         transparent
         depthWrite={false}
-        blending={THREE.AdditiveBlending}
+        blending={THREE.NormalBlending}
       />
     </points>
   );

@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { createStore } from '../app/store';
 import { experienceBegan, introFinished, surpriseOpened, surpriseReset } from '../features/experience/experienceSlice';
 import { lightboxClosed, lightboxOpened, photoStepped } from '../features/gallery/gallerySlice';
+import { cakeScored, candlesBeaten, gameClosed, gameOpened } from '../features/games/gamesSlice';
 import { musicToggled, playbackChanged, volumeChanged } from '../features/music/musicSlice';
 import { activeSectionChanged, mobileNavSet, reducedMotionSet } from '../features/ui/uiSlice';
 
@@ -51,6 +52,18 @@ describe('music', () => {
     store.dispatch(playbackChanged('unavailable'));
     store.dispatch(musicToggled());
     expect(store.getState().music).toMatchObject({ enabled: false, playback: 'unavailable' });
+  });
+});
+
+describe('games', () => {
+  it('keeps the best results: most cake, fewest seconds', () => {
+    const store = createStore();
+    store.dispatch(gameOpened('catch'));
+    expect(store.getState().games.openGame).toBe('catch');
+    [-5, 20, 8].forEach((points) => store.dispatch(cakeScored(points)));
+    [9.5, 4.2, 12].forEach((seconds) => store.dispatch(candlesBeaten(seconds)));
+    store.dispatch(gameClosed());
+    expect(store.getState().games).toEqual({ openGame: null, bestCake: 20, bestCandleSeconds: 4.2 });
   });
 });
 

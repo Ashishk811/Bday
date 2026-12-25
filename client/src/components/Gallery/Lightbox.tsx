@@ -52,7 +52,7 @@ function LightboxDialog() {
   return (
     <motion.dialog
       ref={dialog}
-      className="lightbox"
+      className="lightbox dusk"
       aria-label="Photograph viewer"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}

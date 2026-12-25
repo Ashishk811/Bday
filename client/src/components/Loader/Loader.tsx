@@ -8,7 +8,7 @@ import { Envelope } from '../shared/Envelope';
 import { HeartShape } from '../shared/Shapes';
 import './Loader.css';
 
-/** The opening scene. Both buttons work from the first moment, so nobody has to wait. */
+/** The opening scene. The button works from the first moment, so nobody has to wait. */
 export function Loader() {
   const dispatch = useAppDispatch();
   const reduced = useReducedMotionPreference();
@@ -43,20 +43,17 @@ export function Loader() {
     dispatch(introFinished());
   };
 
-  const skip = () => {
-    if (leaving.current) return;
-    leaving.current = true;
-    finish();
-    setGone(true);
-  };
-
   const open = contextSafe(() => {
-    if (reduced) return skip();
     if (leaving.current) return;
     leaving.current = true;
+    if (reduced) {
+      finish();
+      setGone(true);
+      return;
+    }
     gsap
       .timeline({ defaults: { ease: 'power2.inOut' }, onComplete: () => setGone(true) })
-      .to('.loader__words, .loader__skip', { autoAlpha: 0, y: 16, duration: 0.35 })
+      .to('.loader__words', { autoAlpha: 0, y: 16, duration: 0.35 })
       .to('.loader__envelope', { scale: 1.5, duration: 1.1, ease: 'power2.in' }, 0)
       .to('.loader__light', { scale: 1, opacity: 1, duration: 0.95, ease: 'power3.in' }, 0.15)
       .set('.loader__sky, .loader__envelope', { autoAlpha: 0 })
@@ -82,10 +79,6 @@ export function Loader() {
         ))}
       </div>
 
-      <button type="button" className="loader__skip button button--glass" onClick={skip}>
-        Skip intro
-      </button>
-
       <div className="loader__stage">
         <div className="loader__envelope">
           <Envelope open={envelopeOpen}>
@@ -94,7 +87,7 @@ export function Loader() {
         </div>
         <div className="loader__words">
           <p className="loader__line">Someone special deserves something special…</p>
-          <button type="button" className="loader__open button button--gold" onClick={open}>
+          <button type="button" className="loader__open button button--main" onClick={open}>
             Open Your Birthday Surprise
           </button>
         </div>

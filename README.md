@@ -55,6 +55,7 @@ If one is missing or unreadable, the command names it and stops. The originals a
 | `memories.ts` | Heading, caption, description and crop position for each photograph |
 | `letter.ts` | The birthday letter and **your name** as the signature |
 | `wishes.ts` | The ten wishes behind the stars |
+| `games.ts` | Every joke, question and result in the four games |
 
 Write a real description in `alt` for each photograph. Screen readers read it aloud. If a card cuts off a face, change that photograph's `focus`.
 
@@ -119,7 +120,7 @@ client/
   public/images/gallery/   web-ready photographs (made by npm run photos)
   public/audio/            background music
   src/app/                 Redux store and typed hooks
-  src/features/            experience, gallery, music and ui slices
+  src/features/            experience, gallery, games, music and ui slices
   src/components/          one folder per section, plus shared pieces
   src/data/                all editable words
   src/services/            API client, music and scrolling
@@ -136,6 +137,8 @@ e2e/                       browser tests
 - **3D loads after the page.** Without WebGL, or if a phone drops the 3D context, a drawn cake and gift take over.
 - **Weaker devices do less.** Phones get fewer objects and no real-time shadows, and the picture softens before it stutters. Scenes stop rendering when they are off screen.
 - **Motion can be turned off.** The site follows the device's reduced-motion setting, and the footer has its own switch.
+- **Games load when opened.** Each of the four is its own small download, and best scores last for the visit only.
+- **Colours live in one file.** Change the lavender theme in `client/src/styles/tokens.css`.
 - **There are no write endpoints and no database**, because nothing here needs one.
 
 ## Good to know

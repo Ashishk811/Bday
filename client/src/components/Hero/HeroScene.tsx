@@ -118,8 +118,8 @@ function Orbits({ simple }: { simple: boolean }) {
   });
 
   const orbits = [
-    { radius: 2.3, tilt: [1.4, 0.1], bodies: [{ g: planet, c: colors.rose, s: 1 }, { g: star, c: colors.gold, s: 0.3 }] },
-    { radius: 2.8, tilt: [1.36, -0.12], bodies: [{ g: heart, c: colors.pink, s: 0.3 }, { g: planet, c: colors.lavender, s: 1.25 }, { g: star, c: colors.gold, s: 0.22 }] },
+    { radius: 2.3, tilt: [1.4, 0.1], bodies: [{ g: planet, c: '#e29ac6', s: 1 }, { g: star, c: colors.gold, s: 0.3 }] },
+    { radius: 2.8, tilt: [1.36, -0.12], bodies: [{ g: heart, c: '#dc8fc0', s: 0.3 }, { g: planet, c: '#8f6acb', s: 1.25 }, { g: star, c: colors.gold, s: 0.22 }] },
   ] as const;
 
   return (
@@ -128,7 +128,7 @@ function Orbits({ simple }: { simple: boolean }) {
         <group key={orbit.radius} rotation={[orbit.tilt[0], orbit.tilt[1], 0]}>
           <mesh>
             <torusGeometry args={[orbit.radius, 0.007, 6, simple ? 90 : 140]} />
-            <meshBasicMaterial color={colors.gold} transparent opacity={0.55} />
+            <meshBasicMaterial color="#7d54b8" transparent opacity={0.6} />
           </mesh>
           <group
             ref={(group) => {
@@ -190,7 +190,7 @@ function Balloon({ position, color, scale, geometry }: { position: [number, numb
           <meshStandardMaterial color={color} roughness={0.4} />
         </mesh>
         <mesh geometry={string}>
-          <meshBasicMaterial color={colors.lavender} transparent opacity={0.6} />
+          <meshBasicMaterial color="#7d54b8" transparent opacity={0.6} />
         </mesh>
       </group>
     </Float>
@@ -204,15 +204,15 @@ function Balloons() {
   const edge = width / 2;
   const items: Array<{ p: [number, number, number]; c: string; s: number }> = wide
     ? [
-        { p: [edge * 0.93, 1.25, -1], c: colors.rose, s: 0.95 },
-        { p: [edge * 0.72, 2.1, -2.4], c: colors.lavender, s: 0.95 },
-        { p: [edge * 0.16, 1.75, -2.6], c: '#8464b8', s: 0.85 },
-        { p: [-edge * 1.12, 2.35, -3], c: colors.pink, s: 0.8 },
+        { p: [edge * 0.93, 1.25, -1], c: '#dc8fc0', s: 0.95 },
+        { p: [edge * 0.72, 2.1, -2.4], c: '#9a78d6', s: 0.95 },
+        { p: [edge * 0.16, 1.75, -2.6], c: '#f3c6dd', s: 0.85 },
+        { p: [-edge * 1.12, 2.35, -3], c: '#8a62c6', s: 0.8 },
       ]
     : [
-        { p: [edge * 0.98, 0.15, -1.6], c: colors.rose, s: 0.68 },
-        { p: [-edge * 1.02, -0.2, -1.8], c: colors.lavender, s: 0.68 },
-        { p: [-edge * 1.05, 3.1, -3.2], c: '#8464b8', s: 0.6 },
+        { p: [edge * 0.98, 0.15, -1.6], c: '#dc8fc0', s: 0.68 },
+        { p: [-edge * 1.02, -0.2, -1.8], c: '#9a78d6', s: 0.68 },
+        { p: [-edge * 1.05, 3.1, -3.2], c: '#8a62c6', s: 0.6 },
       ];
   return items.map((b, i) => <Balloon key={`${wide}-${i}`} geometry={geometry} position={b.p} color={b.c} scale={b.s} />);
 }
@@ -258,7 +258,7 @@ function Drifters({ count }: { count: number }) {
   return (
     <>
       <instancedMesh ref={hearts} args={[heart, undefined, count]} frustumCulled={false}>
-        <meshStandardMaterial color={colors.rose} roughness={0.35} emissive={colors.rose} emissiveIntensity={0.25} />
+        <meshStandardMaterial color="#d987bb" roughness={0.35} emissive="#d987bb" emissiveIntensity={0.2} />
       </instancedMesh>
       <instancedMesh ref={stars} args={[star, undefined, count]} frustumCulled={false}>
         <meshStandardMaterial color={colors.gold} metalness={0.6} roughness={0.3} emissive={colors.gold} emissiveIntensity={0.4} />
@@ -271,7 +271,7 @@ function Halo() {
   const glow = useDisposable(glowTexture);
   return (
     <sprite position={[0, 1.1, -2.2]} scale={9}>
-      <spriteMaterial map={glow} color={colors.lavender} transparent opacity={0.34} depthWrite={false} />
+      <spriteMaterial map={glow} color="#ffffff" transparent opacity={0.75} depthWrite={false} />
     </sprite>
   );
 }
@@ -331,7 +331,7 @@ export default function HeroScene({ pulse, active, still, quality, wordsEnd, onC
         >
           <Cake pulse={pulse} shadows={high} />
         </group>
-        <Sparkles count={high ? 46 : 22} scale={[5.5, 4.2, 4]} position-y={1.4} size={3.2} speed={0.35} color={colors.gold} opacity={0.8} />
+        <Sparkles count={high ? 46 : 22} scale={[5.5, 4.2, 4]} position-y={1.4} size={3.2} speed={0.35} color="#ffffff" opacity={1} />
       </Stage>
       <Balloons />
       <Drifters count={high ? 9 : 5} />

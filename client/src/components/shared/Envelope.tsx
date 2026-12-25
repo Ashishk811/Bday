@@ -16,12 +16,12 @@ export function Envelope({ open, children }: EnvelopeProps) {
       <svg className="envelope__front" viewBox="0 0 320 210" preserveAspectRatio="none">
         <defs>
           <linearGradient id="envelope-side" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#cdbcf0" />
-            <stop offset="1" stopColor="#a78fdb" />
+            <stop offset="0" stopColor="#a98ada" />
+            <stop offset="1" stopColor="#8a68c6" />
           </linearGradient>
           <linearGradient id="envelope-bottom" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#d9ccf5" />
-            <stop offset="1" stopColor="#b7a1e6" />
+            <stop offset="0" stopColor="#bca0e6" />
+            <stop offset="1" stopColor="#9a78d3" />
           </linearGradient>
         </defs>
         <path d="M0 14 160 118 320 14V198a12 12 0 0 1-12 12H12a12 12 0 0 1-12-12Z" fill="url(#envelope-side)" />
@@ -29,7 +29,7 @@ export function Envelope({ open, children }: EnvelopeProps) {
       </svg>
       <span className="envelope__flap">
         <svg viewBox="0 0 320 132" preserveAspectRatio="none">
-          <path d="M12 0H308a12 12 0 0 1 8 20L174 126a24 24 0 0 1-28 0L4 20A12 12 0 0 1 12 0Z" fill="#c9b7ef" stroke="#fff9f3" strokeOpacity=".5" />
+          <path d="M12 0H308a12 12 0 0 1 8 20L174 126a24 24 0 0 1-28 0L4 20A12 12 0 0 1 12 0Z" fill="#ad8fdd" stroke="#fff9f3" strokeOpacity=".5" />
         </svg>
       </span>
       <span className="envelope__seal">

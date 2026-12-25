@@ -2,6 +2,7 @@
   position: relative;
   min-height: max(100svh, 42rem);
   overflow: clip;
+  background: linear-gradient(180deg, transparent, #9a7ad2 9%, #7552ae 26%, #6b4aa6);
 }
 
 .surprise__scene {
@@ -41,15 +42,15 @@
   line-height: 1.02;
   letter-spacing: -0.015em;
   text-wrap: balance;
-  text-shadow: 0 0 2.5rem rgb(36 21 51 / 0.9);
+  text-shadow: 0 0 2.5rem rgb(70 42 118 / 0.9);
 }
 
 .surprise__name {
   margin-top: 1.1rem;
-  color: var(--gold);
+  color: var(--accent);
   font-size: clamp(1.05rem, 1.8vw, 1.35rem);
   font-weight: 500;
-  text-shadow: 0 0 1rem rgb(36 21 51 / 0.9);
+  text-shadow: 0 0 1rem rgb(70 42 118 / 0.9);
 }
 
 .gift-2d {

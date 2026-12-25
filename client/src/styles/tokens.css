@@ -1,17 +1,24 @@
 :root {
   --plum: #241533;
-  --plum-deep: #180d24;
-  --royal: #493064;
+  --royal: #5a3a80;
+  --violet: #7552ae;
   --lavender: #bca7e8;
+  --lavender-pale: #e6dbfa;
   --pink: #f4ddeb;
   --gold: #e8c98b;
   --cream: #fff9f3;
 
-  --text: var(--cream);
-  --text-soft: #dccfee;
-  --glass: rgb(188 167 232 / 0.12);
-  --glass-strong: rgb(52 32 74 / 0.72);
-  --glass-line: rgb(188 167 232 / 0.32);
+  --text: #2c1a42;
+  --text-soft: #54407a;
+  --accent: #663b9c;
+  /* Thin lines and small stars drawn on the page. */
+  --spark: #7d54b8;
+  --hover: rgb(255 249 243 / 0.75);
+  --glass: rgb(255 249 243 / 0.45);
+  --glass-strong: rgb(248 242 255 / 0.88);
+  --glass-line: rgb(255 255 255 / 0.85);
+  --shadow: rgb(74 45 120 / 0.24);
+  --focus-ring: #5a3a80;
 
   --font-display: 'Cormorant Garamond Variable', 'Cormorant Garamond', Georgia, serif;
   --font-body: 'DM Sans Variable', 'DM Sans', system-ui, sans-serif;
@@ -20,4 +27,19 @@
   --gutter: clamp(1.25rem, 5vw, 5rem);
   --page: 76rem;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Deeper lavender, for the places where stars and fireworks need something to glow against. */
+.dusk {
+  --text: var(--cream);
+  --text-soft: #efe5fc;
+  --accent: #fbe3ae;
+  --spark: var(--gold);
+  --hover: rgb(255 249 243 / 0.28);
+  --glass: rgb(255 249 243 / 0.16);
+  --glass-strong: rgb(74 48 118 / 0.6);
+  --glass-line: rgb(255 249 243 / 0.38);
+  --shadow: rgb(40 20 72 / 0.4);
+  --focus-ring: var(--gold);
+  color: var(--text);
 }

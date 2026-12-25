@@ -11,12 +11,12 @@
   position: relative;
   padding: 0;
   overflow: hidden;
-  border: 1.5px solid rgb(188 167 232 / 0.45);
+  border: 2px solid rgb(255 255 255 / 0.8);
   border-radius: 1.6rem;
   background: var(--royal);
   box-shadow:
-    0 0 1.6rem rgb(188 167 232 / 0.16),
-    0 1.2rem 2.4rem rgb(15 6 26 / 0.4);
+    0 0 1.6rem rgb(141 104 200 / 0.3),
+    0 1.2rem 2.4rem var(--shadow);
   transition:
     border-color 0.4s,
     box-shadow 0.5s;
@@ -30,10 +30,10 @@
 
 .bento__tile:hover,
 .bento__tile:focus-visible {
-  border-color: var(--lavender);
+  border-color: #fff;
   box-shadow:
-    0 0 2.6rem rgb(188 167 232 / 0.45),
-    0 1.2rem 2.4rem rgb(15 6 26 / 0.4);
+    0 0 2.8rem rgb(125 84 184 / 0.6),
+    0 1.2rem 2.4rem var(--shadow);
 }
 
 .bento__tile:hover img,
@@ -46,6 +46,7 @@
   inset: auto 0 0;
   padding: 3rem 1.25rem 1rem;
   background: linear-gradient(transparent, rgb(24 13 36 / 0.85));
+  color: var(--cream);
   font-family: var(--font-display);
   font-size: 1.35rem;
   text-align: left;
@@ -88,7 +89,7 @@
   aspect-ratio: 4 / 5;
   padding: 0;
   overflow: hidden;
-  border: 1.5px solid rgb(188 167 232 / 0.45);
+  border: 2px solid rgb(255 255 255 / 0.8);
   border-radius: 1.75rem;
   background: var(--royal);
   opacity: 0.55;
@@ -102,7 +103,7 @@
 .carousel__slide[data-active='true'] .carousel__photo {
   opacity: 1;
   transform: none;
-  box-shadow: 0 0 2rem rgb(188 167 232 / 0.3);
+  box-shadow: 0 0 2rem rgb(125 84 184 / 0.4);
 }
 
 .carousel__controls {
@@ -133,5 +134,5 @@
 }
 
 .round-button:hover {
-  background: var(--royal);
+  background: var(--hover);
 }

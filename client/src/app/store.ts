@@ -1,11 +1,12 @@
 import { combineReducers, configureStore } from '@reduxjs/toolkit';
 import experience from '../features/experience/experienceSlice';
 import gallery from '../features/gallery/gallerySlice';
+import games from '../features/games/gamesSlice';
 import music from '../features/music/musicSlice';
 import ui from '../features/ui/uiSlice';
 import { api } from '../services/api';
 
-const rootReducer = combineReducers({ experience, gallery, music, ui, [api.reducerPath]: api.reducer });
+const rootReducer = combineReducers({ experience, gallery, games, music, ui, [api.reducerPath]: api.reducer });
 
 export type RootState = ReturnType<typeof rootReducer>;
 

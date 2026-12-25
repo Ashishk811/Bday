@@ -6,7 +6,7 @@
 
 html {
   overflow-x: clip;
-  background: var(--plum);
+  background: #d3c3f4;
   color: var(--text);
   font-family: var(--font-body);
   font-size: 100%;
@@ -56,7 +56,7 @@ p {
 button,
 input {
   font: inherit;
-  color: inherit;
+  color: var(--text);
 }
 
 button {
@@ -69,7 +69,7 @@ img {
 }
 
 :focus-visible {
-  outline: 3px solid var(--gold);
+  outline: 3px solid var(--focus-ring);
   outline-offset: 3px;
 }
 
@@ -116,19 +116,24 @@ section:focus {
     background-color 0.35s;
 }
 
-.button--gold {
-  background: linear-gradient(135deg, #f6e2b6, var(--gold) 55%, #d9b26c);
-  color: var(--plum);
+.button--main {
+  background: linear-gradient(135deg, #8b63c6, #6a45a3 60%, var(--royal));
+  color: var(--cream);
   box-shadow:
-    0 0 2.5rem rgb(232 201 139 / 0.28),
-    inset 0 1px 0 rgb(255 255 255 / 0.6);
+    0 0.8rem 2rem rgb(90 58 128 / 0.35),
+    inset 0 1px 0 rgb(255 255 255 / 0.35);
 }
 
-.button--gold:hover {
+.button--main:hover {
   transform: translateY(-2px);
   box-shadow:
-    0 0 3.5rem rgb(232 201 139 / 0.5),
-    inset 0 1px 0 rgb(255 255 255 / 0.6);
+    0 1rem 2.6rem rgb(90 58 128 / 0.5),
+    inset 0 1px 0 rgb(255 255 255 / 0.35);
+}
+
+.dusk .button--main {
+  background: linear-gradient(135deg, #fbecc8, var(--gold) 55%, #dcb670);
+  color: var(--plum);
 }
 
 .button--glass {
@@ -138,7 +143,7 @@ section:focus {
 }
 
 .button--glass:hover {
-  background: rgb(188 167 232 / 0.24);
+  background: var(--hover);
 }
 
 .button:active {

@@ -59,7 +59,7 @@ export function Surprise() {
   };
 
   return (
-    <section ref={root} id="surprise" className="surprise" tabIndex={-1} aria-labelledby="surprise-title">
+    <section ref={root} id="surprise" className="surprise dusk" tabIndex={-1} aria-labelledby="surprise-title">
       <div className="surprise__scene">
         {near && (
           <SceneGuard failed={lost} fallback={<GiftFallback open={run > 0} onOpen={openOnce} />}>
@@ -90,7 +90,7 @@ export function Surprise() {
             </AnimatePresence>
           </div>
         </div>
-        <button type="button" className={`button ${run === 0 ? 'button--gold' : 'button--glass'}`} onClick={start} aria-disabled={busy}>
+        <button type="button" className={`button ${run === 0 ? 'button--main' : 'button--glass'}`} onClick={start} aria-disabled={busy}>
           {run === 0 ? 'Open the gift' : 'Replay the surprise'}
         </button>
       </div>

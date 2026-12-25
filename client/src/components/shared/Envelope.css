@@ -4,7 +4,7 @@
   width: 100%;
   aspect-ratio: 320 / 210;
   perspective: 900px;
-  filter: drop-shadow(0 1.5rem 2.5rem rgb(15 6 26 / 0.55)) drop-shadow(0 0 2.2rem rgb(188 167 232 / 0.4));
+  filter: drop-shadow(0 1.5rem 2.5rem var(--shadow)) drop-shadow(0 0 2.2rem rgb(255 255 255 / 0.7));
 }
 
 .envelope__back,
@@ -16,7 +16,7 @@
 
 .envelope__back {
   border-radius: 12px;
-  background: #7d64b3;
+  background: #6a4aa5;
 }
 
 .envelope__paper {
