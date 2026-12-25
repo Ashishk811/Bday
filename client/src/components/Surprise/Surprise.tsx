@@ -84,7 +84,7 @@ export function Surprise() {
                   transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
                 >
                   <p className="surprise__wish">May your day be as beautiful as your dreams.</p>
-                  <p className="surprise__name">Happy Birthday, Rajalaxmi Priyadarshini Bisoi!</p>
+                  <p className="surprise__name">Happy Birthday, Rajalaxmi!</p>
                 </motion.div>
               )}
             </AnimatePresence>
