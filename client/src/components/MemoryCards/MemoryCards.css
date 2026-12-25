@@ -1,0 +1,105 @@
+.memories__list {
+  --gap: clamp(1.75rem, 13vw, 12rem);
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(2rem, 4vw, 3.5rem) var(--gap);
+  margin-top: clamp(3rem, 7vw, 6rem);
+}
+
+.memories__trail {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.memories__trail path {
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 1.25;
+  stroke-opacity: 0.6;
+}
+
+.memory {
+  position: relative;
+}
+
+/* The right-hand column hangs lower, so the trail zigzags like a constellation. */
+.memory:nth-of-type(even) {
+  top: clamp(4rem, 13vw, 11rem);
+}
+
+.memories__list {
+  padding-bottom: clamp(4rem, 13vw, 11rem);
+}
+
+.memory__star {
+  position: absolute;
+  z-index: 1;
+  top: 34%;
+  width: clamp(1rem, 2vw, 1.75rem);
+  color: var(--gold);
+  filter: drop-shadow(0 0 8px var(--gold));
+}
+
+.memory__star svg {
+  display: block;
+}
+
+.memory:nth-of-type(odd) .memory__star {
+  left: calc(100% + var(--gap) * 0.24);
+  translate: -50% 0;
+}
+
+.memory:nth-of-type(even) .memory__star {
+  right: calc(100% + var(--gap) * 0.24);
+  translate: 50% 0;
+}
+
+.memory:nth-of-type(4n + 1) .memory__star {
+  left: calc(100% + var(--gap) * 0.4);
+}
+
+.memory__photo {
+  display: block;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--glass-line);
+  border-radius: 1.4rem;
+  background: none;
+  box-shadow: 0 1.5rem 3rem rgb(15 6 26 / 0.4);
+  transition:
+    box-shadow 0.6s var(--ease),
+    border-color 0.4s;
+}
+
+.memory__photo img {
+  transition:
+    opacity 0.7s ease,
+    transform 1.1s var(--ease);
+}
+
+.memory__photo:hover {
+  border-color: var(--gold);
+  box-shadow: 0 1.5rem 3.5rem rgb(232 201 139 / 0.18);
+}
+
+.memory__photo:hover img {
+  transform: scale(1.05);
+}
+
+.memory__heading {
+  margin-top: 1rem;
+  font-size: clamp(1.35rem, 2.6vw, 2rem);
+}
+
+.memory__caption {
+  margin-top: 0.3rem;
+  color: var(--text-soft);
+  font-size: clamp(0.95rem, 1.3vw, 1.05rem);
+  line-height: 1.45;
+}

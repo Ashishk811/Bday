@@ -1,0 +1,38 @@
+.cake-2d {
+  display: block;
+  width: min(26rem, 80vw);
+  max-height: 100%;
+  filter: drop-shadow(0 0 3rem rgb(232 201 139 / 0.25));
+}
+
+.cake-2d__body {
+  transform-origin: 50% 88%;
+}
+
+.cake-2d__body--pulse {
+  animation: cake-bounce 0.9s var(--ease);
+}
+
+.cake-2d__flame {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: cake-flicker 1.4s ease-in-out infinite alternate;
+}
+
+@keyframes cake-bounce {
+  25% {
+    transform: scale(1.05, 0.9);
+  }
+  60% {
+    transform: scale(0.98, 1.04);
+  }
+}
+
+@keyframes cake-flicker {
+  50% {
+    transform: scale(0.92, 1.08) rotate(2deg);
+  }
+  to {
+    transform: scale(1.04, 0.95) rotate(-2deg);
+  }
+}

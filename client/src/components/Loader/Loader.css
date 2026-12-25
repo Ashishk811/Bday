@@ -1,0 +1,85 @@
+.loader {
+  position: fixed;
+  z-index: 50;
+  inset: 0;
+  display: grid;
+  overflow: hidden;
+}
+
+.loader__sky {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(70% 55% at 50% 42%, #4b3167, var(--plum) 55%, var(--plum-deep));
+}
+
+.loader__sky span {
+  position: absolute;
+  width: 5px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--cream), rgb(232 201 139 / 0.35) 45%, transparent 70%);
+  animation: loader-twinkle 4s ease-in-out infinite;
+}
+
+.loader__stage {
+  position: relative;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: clamp(2rem, 6vh, 3.5rem);
+  padding: 6rem 1.25rem 2rem;
+  text-align: center;
+}
+
+.loader__envelope {
+  width: min(18rem, 66vw, 42vh);
+}
+
+.loader__heart {
+  width: 13%;
+  color: #c58bb0;
+}
+
+.loader__words {
+  display: grid;
+  justify-items: center;
+  gap: 1.75rem;
+}
+
+.loader__line {
+  max-width: 26ch;
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 5.5vw, 2.75rem);
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.loader__skip {
+  position: absolute;
+  z-index: 2;
+  top: max(1rem, env(safe-area-inset-top));
+  right: 1rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 1.25rem;
+  font-size: 0.95rem;
+}
+
+.loader__light {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 260vmax;
+  aspect-ratio: 1;
+  margin: -130vmax;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--cream), var(--pink) 34%, var(--lavender) 52%, transparent 70%);
+  opacity: 0;
+  transform: scale(0.02);
+  pointer-events: none;
+}
+
+@keyframes loader-twinkle {
+  50% {
+    opacity: 0.15;
+  }
+}

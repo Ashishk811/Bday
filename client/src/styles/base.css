@@ -1,0 +1,182 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  overflow-x: clip;
+  background: var(--plum);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 100%;
+  line-height: 1.6;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html.scroll-locked,
+html.scroll-locked body {
+  overflow: hidden;
+}
+
+body {
+  margin: 0;
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3,
+p,
+figure,
+ol {
+  margin: 0;
+  padding: 0;
+}
+
+ol {
+  list-style: none;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+section:focus {
+  outline: none;
+}
+
+.section {
+  position: relative;
+  padding: clamp(5rem, 11vw, 9rem) var(--gutter);
+}
+
+.section__inner {
+  max-width: var(--page);
+  margin-inline: auto;
+}
+
+.section__title {
+  font-size: clamp(2.5rem, 6.4vw, 4.75rem);
+  max-width: 14ch;
+}
+
+.section__lead {
+  margin-top: 1rem;
+  max-width: 34rem;
+  font-size: clamp(1.05rem, 1.6vw, 1.2rem);
+  color: var(--text-soft);
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 3.25rem;
+  padding: 0.75rem 1.75rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    transform 0.35s var(--ease),
+    box-shadow 0.35s var(--ease),
+    background-color 0.35s;
+}
+
+.button--gold {
+  background: linear-gradient(135deg, #f6e2b6, var(--gold) 55%, #d9b26c);
+  color: var(--plum);
+  box-shadow:
+    0 0 2.5rem rgb(232 201 139 / 0.28),
+    inset 0 1px 0 rgb(255 255 255 / 0.6);
+}
+
+.button--gold:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 0 3.5rem rgb(232 201 139 / 0.5),
+    inset 0 1px 0 rgb(255 255 255 / 0.6);
+}
+
+.button--glass {
+  background: var(--glass);
+  border-color: var(--glass-line);
+  backdrop-filter: blur(12px);
+}
+
+.button--glass:hover {
+  background: rgb(188 167 232 / 0.24);
+}
+
+.button:active {
+  transform: scale(0.97);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 60;
+  top: 0.75rem;
+  left: 0.75rem;
+  padding: 0.75rem 1.25rem;
+  border-radius: 999px;
+  background: var(--cream);
+  color: var(--plum);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+/* The visitor's choice (or the device's) to keep things still. */
+.calm *,
+.calm *::before,
+.calm *::after {
+  animation-duration: 0.01ms !important;
+  animation-delay: 0s !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  transition-delay: 0s !important;
+}

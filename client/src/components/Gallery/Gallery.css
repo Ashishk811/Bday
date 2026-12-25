@@ -1,0 +1,137 @@
+.bento {
+  --bento-gap: clamp(0.75rem, 1.3vw, 1.15rem);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(var(--rows), calc((min(var(--page), 100vw - 2 * var(--gutter)) - 3 * var(--bento-gap)) / 4 * var(--row)));
+  gap: var(--bento-gap);
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+
+.bento__tile {
+  position: relative;
+  padding: 0;
+  overflow: hidden;
+  border: 1.5px solid rgb(188 167 232 / 0.45);
+  border-radius: 1.6rem;
+  background: var(--royal);
+  box-shadow:
+    0 0 1.6rem rgb(188 167 232 / 0.16),
+    0 1.2rem 2.4rem rgb(15 6 26 / 0.4);
+  transition:
+    border-color 0.4s,
+    box-shadow 0.5s;
+}
+
+.bento__tile img {
+  transition:
+    opacity 0.7s ease,
+    transform 1.2s var(--ease);
+}
+
+.bento__tile:hover,
+.bento__tile:focus-visible {
+  border-color: var(--lavender);
+  box-shadow:
+    0 0 2.6rem rgb(188 167 232 / 0.45),
+    0 1.2rem 2.4rem rgb(15 6 26 / 0.4);
+}
+
+.bento__tile:hover img,
+.bento__tile:focus-visible img {
+  transform: scale(1.06);
+}
+
+.bento__caption {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 3rem 1.25rem 1rem;
+  background: linear-gradient(transparent, rgb(24 13 36 / 0.85));
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  text-align: left;
+  opacity: 0;
+  transform: translateY(0.6rem);
+  transition:
+    opacity 0.35s,
+    transform 0.5s var(--ease);
+}
+
+.bento__tile:hover .bento__caption,
+.bento__tile:focus-visible .bento__caption {
+  opacity: 1;
+  transform: none;
+}
+
+.carousel {
+  margin: 2.25rem calc(var(--gutter) * -1) 0;
+}
+
+.carousel__viewport {
+  overflow: hidden;
+  padding-block: 1rem 1.5rem;
+}
+
+.carousel__track {
+  display: flex;
+  touch-action: pan-y pinch-zoom;
+}
+
+.carousel__slide {
+  flex: 0 0 min(80%, 30rem);
+  min-width: 0;
+  padding-inline: 0.5rem;
+}
+
+.carousel__photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  padding: 0;
+  overflow: hidden;
+  border: 1.5px solid rgb(188 167 232 / 0.45);
+  border-radius: 1.75rem;
+  background: var(--royal);
+  opacity: 0.55;
+  transform: scale(0.93);
+  transition:
+    opacity 0.45s,
+    transform 0.6s var(--ease),
+    box-shadow 0.5s;
+}
+
+.carousel__slide[data-active='true'] .carousel__photo {
+  opacity: 1;
+  transform: none;
+  box-shadow: 0 0 2rem rgb(188 167 232 / 0.3);
+}
+
+.carousel__controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+}
+
+.carousel__controls p {
+  min-width: 5rem;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.round-button {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  flex: none;
+  padding: 0;
+  border: 1px solid var(--glass-line);
+  border-radius: 50%;
+  background: var(--glass-strong);
+  backdrop-filter: blur(12px);
+  transition: background-color 0.3s;
+}
+
+.round-button:hover {
+  background: var(--royal);
+}

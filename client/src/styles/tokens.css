@@ -1,0 +1,23 @@
+:root {
+  --plum: #241533;
+  --plum-deep: #180d24;
+  --royal: #493064;
+  --lavender: #bca7e8;
+  --pink: #f4ddeb;
+  --gold: #e8c98b;
+  --cream: #fff9f3;
+
+  --text: var(--cream);
+  --text-soft: #dccfee;
+  --glass: rgb(188 167 232 / 0.12);
+  --glass-strong: rgb(52 32 74 / 0.72);
+  --glass-line: rgb(188 167 232 / 0.32);
+
+  --font-display: 'Cormorant Garamond Variable', 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'DM Sans Variable', 'DM Sans', system-ui, sans-serif;
+  --font-hand: 'Playwrite IN Variable', 'Segoe Script', cursive;
+
+  --gutter: clamp(1.25rem, 5vw, 5rem);
+  --page: 76rem;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}

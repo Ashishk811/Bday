@@ -1,0 +1,20 @@
+# Render Blueprint: one Node web service that serves the site and the API.
+services:
+  - type: web
+    name: a-little-universe
+    runtime: node
+    plan: free
+    # --include=dev matters: NODE_ENV=production would otherwise skip Vite and the build would fail.
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "26"
+      - key: NODE_ENV
+        value: production
+      - key: LOG_LEVEL
+        value: info
+      # Optional. Set it once you have a custom domain; Render's own URL is detected automatically.
+      # - key: APP_BASE_URL
+      #   value: https://your-domain.example

@@ -1,0 +1,69 @@
+import { describe, expect, it } from 'vitest';
+import { createStore } from '../app/store';
+import { experienceBegan, introFinished, surpriseOpened, surpriseReset } from '../features/experience/experienceSlice';
+import { lightboxClosed, lightboxOpened, photoStepped } from '../features/gallery/gallerySlice';
+import { musicToggled, playbackChanged, volumeChanged } from '../features/music/musicSlice';
+import { activeSectionChanged, mobileNavSet, reducedMotionSet } from '../features/ui/uiSlice';
+
+describe('experience', () => {
+  it('moves from the intro to the surprise and back for a replay', () => {
+    const store = createStore();
+    store.dispatch(introFinished());
+    store.dispatch(experienceBegan());
+    store.dispatch(surpriseOpened());
+    expect(store.getState().experience).toEqual({ introCompleted: true, experienceStarted: true, surpriseUnlocked: true });
+    store.dispatch(surpriseReset());
+    expect(store.getState().experience.surpriseUnlocked).toBe(false);
+  });
+});
+
+describe('gallery', () => {
+  it('opens a photograph and wraps around in both directions', () => {
+    const store = createStore();
+    store.dispatch(lightboxOpened(9));
+    store.dispatch(photoStepped(1));
+    expect(store.getState().gallery).toMatchObject({ selectedIndex: 0, lightboxOpen: true, direction: 1 });
+    store.dispatch(photoStepped(-1));
+    expect(store.getState().gallery).toMatchObject({ selectedIndex: 9, direction: -1 });
+    store.dispatch(lightboxClosed());
+    expect(store.getState().gallery.lightboxOpen).toBe(false);
+  });
+
+  it('ignores a photograph that does not exist', () => {
+    const store = createStore();
+    store.dispatch(lightboxOpened(10));
+    expect(store.getState().gallery.lightboxOpen).toBe(false);
+  });
+});
+
+describe('music', () => {
+  it('starts silent, toggles, and keeps the volume in range', () => {
+    const store = createStore();
+    expect(store.getState().music.enabled).toBe(false);
+    store.dispatch(musicToggled());
+    expect(store.getState().music.enabled).toBe(true);
+    store.dispatch(volumeChanged(3));
+    expect(store.getState().music.volume).toBe(1);
+  });
+
+  it('cannot be switched on when there is no audio file', () => {
+    const store = createStore();
+    store.dispatch(playbackChanged('unavailable'));
+    store.dispatch(musicToggled());
+    expect(store.getState().music).toMatchObject({ enabled: false, playback: 'unavailable' });
+  });
+});
+
+describe('interface', () => {
+  it('tracks the section, the menu and the motion preference', () => {
+    const store = createStore();
+    store.dispatch(activeSectionChanged('gallery'));
+    store.dispatch(mobileNavSet(true));
+    store.dispatch(reducedMotionSet(true));
+    expect(store.getState().ui).toEqual({
+      activeSection: 'gallery',
+      mobileNavOpen: true,
+      preferences: { reducedMotion: true },
+    });
+  });
+});

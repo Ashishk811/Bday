@@ -1,0 +1,24 @@
+{
+  "name": "birthday-surprise",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A Little Universe for Rajalaxmi: an interactive 3D birthday website",
+  "type": "module",
+  "workspaces": ["client", "server"],
+  "engines": { "node": "^22.22.2 || ^24.15.0 || >=26.0.0" },
+  "scripts": {
+    "dev": "concurrently -n server,client -c magenta,cyan \"npm run dev -w server\" \"npm run dev -w client\"",
+    "photos": "node scripts/build-photos.mjs",
+    "photos:check": "node scripts/check-photos.mjs",
+    "build": "npm run photos:check && npm run build -w client",
+    "start": "npm run start -w server",
+    "typecheck": "npm run typecheck -w client",
+    "test": "npm run test -w client && npm run test -w server",
+    "test:e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "concurrently": "^10.1.0",
+    "sharp": "^0.35.6"
+  }
+}

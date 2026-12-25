@@ -1,0 +1,146 @@
+.wishes__inner {
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 30rem);
+  align-items: center;
+  gap: clamp(2rem, 7vw, 7rem);
+}
+
+.wishes__message {
+  min-height: 9.5rem;
+  margin: 2.5rem 0 1rem;
+}
+
+.wishes__wish {
+  max-width: 22ch;
+  color: var(--gold);
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 3vw, 2.3rem);
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.wishes__count {
+  margin-top: 0.75rem;
+  color: var(--text-soft);
+}
+
+.wishes__sky {
+  position: relative;
+  aspect-ratio: 5 / 6;
+}
+
+.wishes__lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.wishes__lines line {
+  stroke: var(--gold);
+  stroke-width: 1.5px;
+  vector-effect: non-scaling-stroke;
+  opacity: 0;
+  transition: opacity 0.9s ease;
+}
+
+.wishes__lines line[data-on='true'] {
+  opacity: 0.65;
+}
+
+.wishes__sky[data-complete='true'] line {
+  opacity: 1;
+  filter: drop-shadow(0 0 5px var(--gold));
+}
+
+.wishes__star {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  margin: -1.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--lavender);
+}
+
+.wishes__star svg {
+  width: 1.35rem;
+  opacity: 0.7;
+  animation: star-breathe 3.6s ease-in-out infinite;
+  animation-delay: inherit;
+  transition:
+    width 0.5s var(--ease),
+    color 0.4s,
+    opacity 0.4s;
+}
+
+.wishes__star:hover svg {
+  width: 1.8rem;
+  opacity: 1;
+}
+
+.wishes__star[data-lit='true'] {
+  background: radial-gradient(circle, rgb(232 201 139 / 0.4), transparent 68%);
+  color: #fbe7bd;
+}
+
+.wishes__star[data-lit='true'] svg {
+  width: 1.9rem;
+  opacity: 1;
+  animation: none;
+}
+
+.wishes__star[data-current='true'] svg {
+  width: 2.5rem;
+}
+
+@keyframes star-breathe {
+  50% {
+    transform: scale(0.72);
+  }
+}
+
+@media (max-width: 820px) {
+  .wishes__inner {
+    grid-template-columns: 1fr;
+  }
+
+  .wishes__words {
+    display: contents;
+  }
+
+  .wishes__sky {
+    order: 2;
+    width: min(21rem, 86%);
+    margin-inline: auto;
+  }
+
+  .wishes__inner {
+    gap: 0;
+  }
+
+  .wishes__sky {
+    margin-top: 2.5rem;
+  }
+
+  .wishes__message {
+    order: 3;
+    min-height: 8.5rem;
+    margin: 2rem auto 0.5rem;
+    text-align: center;
+  }
+
+  .wishes__wish {
+    margin-inline: auto;
+  }
+
+  .wishes__inner .button {
+    order: 4;
+    justify-self: center;
+  }
+}

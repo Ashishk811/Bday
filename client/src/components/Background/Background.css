@@ -1,0 +1,110 @@
+.background {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(90% 60% at 75% 8%, rgb(73 48 100 / 0.95), transparent 70%),
+    linear-gradient(180deg, var(--plum-deep), var(--plum) 45%, #35204b);
+}
+
+.background__dawn {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(120% 55% at 50% 112%, rgb(244 221 235 / 0.5), rgb(188 167 232 / 0.42) 38%, transparent 75%),
+    linear-gradient(180deg, transparent 20%, rgb(73 48 100 / 0.85));
+}
+
+.background__rays {
+  position: absolute;
+  inset: -40% -20% auto;
+  height: 130%;
+  background: repeating-conic-gradient(
+    from 160deg at 62% 0%,
+    transparent 0deg,
+    rgb(188 167 232 / 0.075) 5deg,
+    transparent 11deg 17deg
+  );
+  mask-image: radial-gradient(60% 75% at 62% 0%, #000, transparent);
+  transform-origin: 62% 0;
+  animation: rays 24s ease-in-out infinite alternate;
+}
+
+.background__glows {
+  position: absolute;
+  inset: 0 0 -20%;
+}
+
+.background__glows span {
+  position: absolute;
+  width: 34vmax;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(188 167 232 / 0.2), transparent 68%);
+}
+
+.background__glows span:nth-child(1) {
+  top: 4%;
+  left: -12%;
+}
+
+.background__glows span:nth-child(2) {
+  top: 38%;
+  right: -14%;
+  background: radial-gradient(circle, rgb(244 221 235 / 0.13), transparent 68%);
+}
+
+.background__glows span:nth-child(3) {
+  bottom: 0;
+  left: 22%;
+  background: radial-gradient(circle, rgb(232 201 139 / 0.09), transparent 68%);
+}
+
+/* Always present, so the sky has stars even before (or without) WebGL. */
+.background__stars {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(1.2px 1.2px at 18% 22%, #fff9f3, transparent),
+    radial-gradient(1px 1px at 63% 12%, #f4ddeb, transparent),
+    radial-gradient(1.4px 1.4px at 82% 58%, #e8c98b, transparent),
+    radial-gradient(1px 1px at 37% 71%, #bca7e8, transparent),
+    radial-gradient(1.1px 1.1px at 9% 88%, #fff9f3, transparent);
+  background-size: 300px 340px;
+  opacity: 0.55;
+}
+
+.background__canvas {
+  position: absolute !important;
+  inset: 0;
+}
+
+.background__heart {
+  position: absolute;
+  bottom: -3rem;
+  color: var(--pink);
+  opacity: 0;
+  animation: rise linear infinite;
+}
+
+@keyframes rays {
+  to {
+    transform: rotate(-9deg);
+  }
+}
+
+@keyframes rise {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(-12deg);
+    opacity: 0;
+  }
+  15%,
+  70% {
+    opacity: 0.22;
+  }
+  100% {
+    transform: translate3d(3rem, -115vh, 0) rotate(16deg);
+    opacity: 0;
+  }
+}
