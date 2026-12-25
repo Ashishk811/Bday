@@ -20,9 +20,9 @@ export function Footer() {
         <button type="button" onClick={() => scrollToSection('home')}>
           Back to the beginning
         </button>
-        {/* <button type="button" aria-pressed={reduced} onClick={toggle}>
+        <button type="button" aria-pressed={reduced} onClick={toggle}>
           Reduce motion: {reduced ? 'on' : 'off'}
-        </button> */}
+        </button>
       </div>
     </footer>
   );
