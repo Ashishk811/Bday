@@ -35,5 +35,5 @@ Element.prototype.scrollIntoView = vi.fn();
 
 // Confetti draws on a real canvas; the Playwright tests cover it in a browser.
 vi.mock('canvas-confetti', () => ({
-  default: Object.assign(vi.fn(), { reset: vi.fn(), shapeFromPath: vi.fn(() => 'circle') }),
+  default: Object.assign(vi.fn(), { reset: vi.fn(), create: vi.fn(() => Object.assign(vi.fn(), { reset: vi.fn() })), shapeFromPath: vi.fn(() => 'circle') }),
 }));

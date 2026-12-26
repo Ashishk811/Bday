@@ -146,13 +146,42 @@ export const Sock = (p: SVGProps<SVGSVGElement>) => (
   </svg>
 );
 
-export const ExamPaper = (p: SVGProps<SVGSVGElement>) => (
-  <svg viewBox="0 0 100 110" aria-hidden="true" focusable="false" {...p}>
-    <rect x="16" y="8" width="66" height="92" rx="5" fill="#fff9f3" transform="rotate(-5 50 55)" />
-    <g transform="rotate(-5 50 55)" stroke="#8f6acb" strokeWidth="3" strokeLinecap="round" fill="none">
-      <path d="M36 28h36M36 46h30M36 64h34M36 82h20" opacity=".5" />
-      <path d="m23 28 3 3 5-7M23 46l3 3 5-7M23 64l3 3 5-7" stroke="#5b8f3f" />
-    </g>
-    <text x="54" y="98" fontSize="24" fontWeight="700" fill="#d6336c" transform="rotate(-14 60 92)">A+</text>
+/** Smug until something goes wrong. */
+export const Balloon = ({
+  hue,
+  mood = 'smug',
+  ...p
+}: SVGProps<SVGSVGElement> & { hue: string; mood?: 'smug' | 'worried' | 'panic' }) => (
+  <svg viewBox="0 0 64 100" aria-hidden="true" focusable="false" {...p}>
+    <path d="M32 74c-7 8 6 14 0 25" fill="none" stroke="#7a5fa3" strokeWidth="1.500" strokeLinecap="round" />
+    <path d="M32 67l-6 9h12Z" fill={hue} />
+    <path d="M32 3c17 0 28 13 28 30 0 19-16 37-28 37S4 52 4 33C4 16 15 3 32 3Z" fill={hue} />
+    <path d="M60 33c0 19-16 37-28 37-5 0-11-3-16-9 20 4 36-12 38-44 4 4 6 10 6 16Z" fill="#241533" opacity=".13" />
+    <path d="M13 28c1-8 6-14 13-16" fill="none" stroke="#fff" strokeWidth="5" strokeLinecap="round" opacity=".6" />
+    {mood === 'smug' && (
+      <g fill="none" stroke="#241533" strokeWidth="2.400" strokeLinecap="round">
+        <path d="M18 34h9M37 34h9" />
+        <path d="M25 47q8 5 14-3" />
+        <path d="M20 35.500a2.700 2.700 0 0 0 5 0ZM39 35.500a2.700 2.700 0 0 0 5 0Z" fill="#241533" strokeWidth="1" />
+      </g>
+    )}
+    {mood === 'worried' && (
+      <g fill="none" stroke="#241533" strokeWidth="2.400" strokeLinecap="round">
+        <path d="m18 29 7-3M46 29l-7-3M26 49q6-5 12 0" />
+        <g fill="#241533" stroke="none">
+          <circle cx="23" cy="36" r="2.800" />
+          <circle cx="41" cy="36" r="2.800" />
+        </g>
+      </g>
+    )}
+    {mood === 'panic' && (
+      <g fill="#241533">
+        <circle cx="22" cy="34" r="6" fill="#fff" />
+        <circle cx="42" cy="34" r="6" fill="#fff" />
+        <circle cx="22" cy="34" r="2.200" />
+        <circle cx="42" cy="34" r="2.200" />
+        <ellipse cx="32" cy="50" rx="4.500" ry="6" />
+      </g>
+    )}
   </svg>
 );

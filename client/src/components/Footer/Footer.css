@@ -1,22 +1,44 @@
 .footer {
   --field-height: max(9rem, 14vw);
+  /* The stretch in which the purple of the surprise section melts into the footer. */
+  --melt: clamp(11rem, 24vw, 19rem);
 
   position: relative;
   overflow: hidden;
   display: grid;
   justify-items: center;
   gap: 1.75rem;
-  padding: 5rem var(--gutter)
+  padding: calc(var(--melt) + 1rem) var(--gutter)
     calc(var(--field-height) + 2.5rem + env(safe-area-inset-bottom, 0px));
   text-align: center;
   color: #3f2670;
+  /*
+   * First layer: starts in exactly the colour the surprise section ends in and melts into the
+   * footer's own light gradient below it. The 1px overlap and the 4px gap under the light layer
+   * keep a pale hairline from showing at the seam on phones.
+   */
+  margin-top: -1px;
   background:
+    linear-gradient(
+        180deg,
+        #6b4aa6 0%,
+        rgb(112 79 171 / 0.97) 12%,
+        rgb(126 94 184 / 0.88) 26%,
+        rgb(146 115 202 / 0.72) 42%,
+        rgb(168 140 220 / 0.48) 58%,
+        rgb(190 166 234 / 0.24) 74%,
+        rgb(210 190 244 / 0.08) 88%,
+        rgb(220 203 248 / 0) 100%
+      )
+      top / 100% calc(var(--melt) + 4rem) no-repeat,
     radial-gradient(
-      ellipse 60% 55% at 50% 30%,
-      rgb(255 255 255 / 0.75),
-      rgb(255 255 255 / 0)
-    ),
-    linear-gradient(180deg, #f3ebff 0%, #e2d2fa 50%, #c6acee 100%);
+        ellipse 60% 55% at 50% 30%,
+        rgb(255 255 255 / 0.75),
+        rgb(255 255 255 / 0)
+      )
+      bottom / 100% calc(100% - 4px) no-repeat,
+    linear-gradient(180deg, #f3ebff 0%, #e2d2fa 50%, #c6acee 100%) bottom / 100% calc(100% - 4px) no-repeat,
+    #6b4aa6;
 }
 
 .footer__title {

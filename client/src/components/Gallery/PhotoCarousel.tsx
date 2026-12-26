@@ -2,7 +2,7 @@ import useEmblaCarousel from 'embla-carousel-react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useAppDispatch, useReducedMotionPreference } from '../../app/hooks';
-import { photos } from '../../data/galleryData';
+import { galleryPhotos as photos } from '../../data/galleryData';
 import { lightboxOpened } from '../../features/gallery/gallerySlice';
 import { Photo } from '../shared/Photo';
 
@@ -32,8 +32,8 @@ export function PhotoCarousel() {
               <button
                 type="button"
                 className="carousel__photo"
-                aria-label={`Open photograph ${i + 1}: ${photo.heading}`}
-                onClick={() => dispatch(lightboxOpened(i))}
+                aria-label={`Open photograph ${i + 1}${photo.heading && `: ${photo.heading}`}`}
+                onClick={() => dispatch(lightboxOpened({ album: 'gallery', index: i }))}
               >
                 <Photo photo={photo} sizes="80vw" />
               </button>

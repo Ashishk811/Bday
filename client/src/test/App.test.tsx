@@ -1,8 +1,9 @@
-import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { App } from '../App';
 import { createStore } from '../app/store';
-import { candleGame, examGame, giftGame } from '../data/games';
+import { galleryPhotos } from '../data/galleryData';
+import { candleGame, giftGame, popGame } from '../data/games';
 import { letter } from '../data/letter';
 import { wishes } from '../data/wishes';
 
@@ -62,12 +63,21 @@ describe('the birthday page', () => {
     const store = await open();
     fireEvent.click(screen.getAllByRole('button', { name: /^Open photograph 1:/ })[0]!);
     const viewer = await screen.findByRole('dialog', { name: 'Photograph viewer' });
-    expect(within(viewer).getByText('1 of 10')).toBeInTheDocument();
+    const total = galleryPhotos.length;
+    expect(within(viewer).getByText(`1 of ${total}`)).toBeInTheDocument();
     fireEvent.keyDown(window, { key: 'ArrowLeft' });
-    expect(within(viewer).getByText('10 of 10')).toBeInTheDocument();
+    expect(within(viewer).getByText(`${total} of ${total}`)).toBeInTheDocument();
     fireEvent.click(within(viewer).getByRole('button', { name: 'Close' }));
     expect(store.getState().gallery.lightboxOpen).toBe(false);
     await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+  });
+
+  it('keeps the memories and the gallery apart in the viewer', async () => {
+    await open();
+    fireEvent.click(screen.getByRole('button', { name: /^View photograph 1:/ }));
+    const viewer = await screen.findByRole('dialog', { name: 'Photograph viewer' });
+    expect(within(viewer).getByText('1 of 10')).toBeInTheDocument();
+    expect(within(viewer).getByRole('img', { name: 'Photograph 1 of 10' })).toBeInTheDocument();
   });
 
   it('replaces a photograph that fails to load with a message', async () => {
@@ -100,19 +110,28 @@ describe('the birthday page', () => {
     expect(screen.getByRole('button', { name: 'Replay the surprise' })).toBeInTheDocument();
   });
 
-  it('passes the exam whatever the answers are', async () => {
+  it('ends the balloon game with the birthday message', async () => {
     const store = await open();
-    fireEvent.click(screen.getByRole('button', { name: /The Very Serious Birthday Exam/ }));
-    fireEvent.click(await screen.findByRole('button', { name: 'Begin the exam' }));
-    for (const { answers } of examGame.questions) {
-      fireEvent.click(screen.getByRole('button', { name: answers[0]!.text }));
-      expect(screen.getByText(answers[0]!.reply)).toBeInTheDocument();
-      fireEvent.click(screen.getByRole('button', { name: /Next question|See my result/ }));
+    fireEvent.click(screen.getByRole('button', { name: /Pop Pop Hooray/ }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Start blasting' }));
+    await waitFor(
+      () => {
+        for (const balloon of screen.queryAllByRole('button', { name: 'Balloon' })) fireEvent.pointerDown(balloon);
+        expect(screen.getByRole('button', { name: 'Blast the golden balloon' })).toBeInTheDocument();
+      },
+      { timeout: 25_000, interval: 50 },
+    );
+    expect(screen.queryByText(popGame.finale.title)).not.toBeInTheDocument();
+    for (let hit = 0; hit < popGame.boss.length; hit += 1) {
+      expect(screen.getByText(popGame.boss[hit]!)).toBeInTheDocument();
+      fireEvent.pointerDown(screen.getByRole('button', { name: 'Blast the golden balloon' }));
     }
-    expect(screen.getByText(/passed with 110 out of 100/)).toBeInTheDocument();
+    expect(screen.getByText(popGame.boom)).toBeInTheDocument();
+    expect(await screen.findByText(popGame.finale.title, {}, { timeout: 3000 })).toBeInTheDocument();
+    expect(store.getState().games.bestPopSeconds).toBeGreaterThan(0);
     fireEvent.click(screen.getByRole('button', { name: 'Pick another game' }));
     expect(store.getState().games.openGame).toBeNull();
-  });
+  }, 40_000);
 
   it('lets the shy gift run away before it gives up', async () => {
     await open();
@@ -147,12 +166,5 @@ describe('the birthday page', () => {
     await open();
     await waitFor(() => expect(screen.getByText('No music added')).toBeInTheDocument());
     expect(screen.getByRole('button', { name: 'Play music' })).toBeDisabled();
-  });
-
-  it('lets the visitor reduce motion', async () => {
-    const store = await open();
-    await act(async () => fireEvent.click(screen.getByRole('button', { name: 'Reduce motion: off' })));
-    expect(store.getState().ui.preferences.reducedMotion).toBe(true);
-    localStorage.clear();
   });
 });

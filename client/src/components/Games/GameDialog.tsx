@@ -13,7 +13,7 @@ const games = {
   catch: lazy(() => import('./CatchTheCake')),
   candles: lazy(() => import('./TrickCandles')),
   gift: lazy(() => import('./ShyGiftGame')),
-  exam: lazy(() => import('./BirthdayExam')),
+  pop: lazy(() => import('./PopPopHooray')),
 };
 
 function Dialog({ id }: { id: GameId }) {

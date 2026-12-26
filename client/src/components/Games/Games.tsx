@@ -3,7 +3,7 @@ import { useAppDispatch } from '../../app/hooks';
 import { gameList, type GameId } from '../../data/games';
 import { gameOpened } from '../../features/games/gamesSlice';
 import './Games.css';
-import { Broccoli, CakeSlice, ExamPaper, FacedCandle, ShyGift } from './sprites';
+import { Balloon, Broccoli, CakeSlice, FacedCandle, ShyGift } from './sprites';
 
 const art: Record<GameId, ReactNode> = {
   catch: (
@@ -20,7 +20,13 @@ const art: Record<GameId, ReactNode> = {
     </>
   ),
   gift: <ShyGift tired={false} />,
-  exam: <ExamPaper />,
+  pop: (
+    <>
+      <Balloon hue="#8f6acb" />
+      <Balloon hue="#d9569a" mood="panic" />
+      <Balloon hue="#e0a43a" />
+    </>
+  ),
 };
 
 export function Games() {

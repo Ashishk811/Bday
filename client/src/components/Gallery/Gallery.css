@@ -1,10 +1,18 @@
 .bento {
   --bento-gap: clamp(0.75rem, 1.3vw, 1.15rem);
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  grid-template-rows: repeat(var(--rows), calc((min(var(--page), 100vw - 2 * var(--gutter)) - 3 * var(--bento-gap)) / 4 * var(--row)));
   gap: var(--bento-gap);
   margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+
+.bento__band {
+  display: grid;
+  grid-template-columns: repeat(var(--columns), 1fr);
+  grid-template-rows: repeat(
+    var(--rows),
+    calc((min(var(--page), 100vw - 2 * var(--gutter)) - (var(--columns) - 1) * var(--bento-gap)) / var(--columns) * var(--row))
+  );
+  gap: var(--bento-gap);
 }
 
 .bento__tile {

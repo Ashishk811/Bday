@@ -1,8 +1,9 @@
 import { describe, expect, it } from 'vitest';
+import { galleryPhotos } from '../data/galleryData';
 import { createStore } from '../app/store';
 import { experienceBegan, introFinished, surpriseOpened, surpriseReset } from '../features/experience/experienceSlice';
 import { lightboxClosed, lightboxOpened, photoStepped } from '../features/gallery/gallerySlice';
-import { cakeScored, candlesBeaten, gameClosed, gameOpened } from '../features/games/gamesSlice';
+import { balloonsPopped, cakeScored, candlesBeaten, gameClosed, gameOpened } from '../features/games/gamesSlice';
 import { musicToggled, playbackChanged, volumeChanged } from '../features/music/musicSlice';
 import { activeSectionChanged, mobileNavSet, reducedMotionSet } from '../features/ui/uiSlice';
 
@@ -21,7 +22,7 @@ describe('experience', () => {
 describe('gallery', () => {
   it('opens a photograph and wraps around in both directions', () => {
     const store = createStore();
-    store.dispatch(lightboxOpened(9));
+    store.dispatch(lightboxOpened({ album: 'memories', index: 9 }));
     store.dispatch(photoStepped(1));
     expect(store.getState().gallery).toMatchObject({ selectedIndex: 0, lightboxOpen: true, direction: 1 });
     store.dispatch(photoStepped(-1));
@@ -30,9 +31,16 @@ describe('gallery', () => {
     expect(store.getState().gallery.lightboxOpen).toBe(false);
   });
 
+  it('steps through the album that was opened', () => {
+    const store = createStore();
+    store.dispatch(lightboxOpened({ album: 'gallery', index: 0 }));
+    store.dispatch(photoStepped(-1));
+    expect(store.getState().gallery).toMatchObject({ album: 'gallery', selectedIndex: galleryPhotos.length - 1 });
+  });
+
   it('ignores a photograph that does not exist', () => {
     const store = createStore();
-    store.dispatch(lightboxOpened(10));
+    store.dispatch(lightboxOpened({ album: 'memories', index: 10 }));
     expect(store.getState().gallery.lightboxOpen).toBe(false);
   });
 });
@@ -62,8 +70,9 @@ describe('games', () => {
     expect(store.getState().games.openGame).toBe('catch');
     [-5, 20, 8].forEach((points) => store.dispatch(cakeScored(points)));
     [9.5, 4.2, 12].forEach((seconds) => store.dispatch(candlesBeaten(seconds)));
+    [31.2, 24.8].forEach((seconds) => store.dispatch(balloonsPopped(seconds)));
     store.dispatch(gameClosed());
-    expect(store.getState().games).toEqual({ openGame: null, bestCake: 20, bestCandleSeconds: 4.2 });
+    expect(store.getState().games).toEqual({ openGame: null, bestCake: 20, bestCandleSeconds: 4.2, bestPopSeconds: 24.8 });
   });
 });
 

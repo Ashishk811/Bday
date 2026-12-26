@@ -1,0 +1,3 @@
+# Originals can hold location data. The site only needs the cleaned copies in client/public.
+*
+!.gitignore

@@ -1,7 +1,7 @@
 import { motion, useScroll, useSpring } from 'motion/react';
 import { useLayoutEffect, useRef, useState } from 'react';
 import { useAppDispatch } from '../../app/hooks';
-import { photos } from '../../data/galleryData';
+import { memoryPhotos as photos } from '../../data/galleryData';
 import { lightboxOpened } from '../../features/gallery/gallerySlice';
 import { Photo } from '../shared/Photo';
 import { StarShape } from '../shared/Shapes';
@@ -61,7 +61,7 @@ export function MemoryCards() {
                   className="memory__photo"
                   style={{ aspectRatio: clamp(photo.width / photo.height, 0.8, 1.45) }}
                   aria-label={`View photograph ${i + 1}: ${photo.heading}`}
-                  onClick={() => dispatch(lightboxOpened(i))}
+                  onClick={() => dispatch(lightboxOpened({ album: 'memories', index: i }))}
                 >
                   <Photo photo={photo} sizes="(max-width: 820px) 44vw, 30rem" />
                 </button>

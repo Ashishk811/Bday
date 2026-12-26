@@ -1,13 +1,1 @@
-.env
-.env.*
-!.env.example
-node_modules/
-dist/
-coverage/
-*.log
-test-results/
-playwright-report/
-.DS_Store
-
-# Originals can hold location data. The site only needs the cleaned copies in client/public.
-photos/photo-*
+node_modules

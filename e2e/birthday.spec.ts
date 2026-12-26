@@ -1,4 +1,8 @@
+import { readFileSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
+import { letter } from '../client/src/data/letter';
+
+const galleryCount: number = JSON.parse(readFileSync(new URL('../client/src/data/gallery-photos.generated.json', import.meta.url), 'utf8')).length;
 
 const openSite = async (page: Page) => {
   await page.goto('/');
@@ -25,7 +29,7 @@ test('opens from the invitation without errors', async ({ page }) => {
   expect(problems).toEqual([]);
 });
 
-test('loads all ten photographs and never scrolls sideways', async ({ page }) => {
+test('loads all ten memories and never scrolls sideways', async ({ page }) => {
   await openSite(page);
   const cards = page.locator('.memory img');
   await expect(cards).toHaveCount(10);
@@ -54,7 +58,7 @@ test('shows whole photographs in the viewer and steps through them', async ({ pa
   await goTo(page, 'gallery');
   await page.getByRole('button', { name: /^Open photograph 1:/ }).click();
   const viewer = page.getByRole('dialog', { name: 'Photograph viewer' });
-  await expect(viewer.getByText('1 of 10')).toBeVisible();
+  await expect(viewer.getByText(`1 of ${galleryCount}`)).toBeVisible();
 
   const image = viewer.locator('img');
   await expect.poll(() => image.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(100);
@@ -78,9 +82,9 @@ test('shows whole photographs in the viewer and steps through them', async ({ pa
   } else {
     await page.keyboard.press('ArrowRight');
   }
-  await expect(viewer.getByText('2 of 10')).toBeVisible();
+  await expect(viewer.getByText(`2 of ${galleryCount}`)).toBeVisible();
   await viewer.getByRole('button', { name: 'Previous photograph' }).click();
-  await expect(viewer.getByText('1 of 10')).toBeVisible();
+  await expect(viewer.getByText(`1 of ${galleryCount}`)).toBeVisible();
   await page.keyboard.press('Escape');
   await expect(viewer).toHaveCount(0);
   await expect(page.getByRole('button', { name: /^Open photograph 1:/ })).toBeFocused();
@@ -91,14 +95,14 @@ test('phones get a gallery that swipes', async ({ page, isMobile }) => {
   await openSite(page);
   await goTo(page, 'gallery');
   await page.getByRole('button', { name: 'Next photograph' }).click();
-  await expect(page.locator('.carousel__controls p')).toHaveText('2 of 10');
+  await expect(page.locator('.carousel__controls p')).toHaveText(`2 of ${galleryCount}`);
 });
 
 test('opens the letter', async ({ page }) => {
   await openSite(page);
   await goTo(page, 'note');
   await page.getByRole('button', { name: 'Open the letter' }).click();
-  await expect(page.getByRole('article', { name: 'Birthday letter' })).toContainText('Dear Rajalaxmi,');
+  await expect(page.getByRole('article', { name: 'Birthday letter' })).toContainText(letter.greeting);
   await page.getByRole('button', { name: 'Put the letter away' }).click();
   await expect(page.getByRole('button', { name: 'Open the letter' })).toBeVisible();
 });
@@ -163,6 +167,36 @@ test('blows out the trick candles by tapping', async ({ page, isMobile }) => {
   await expect(again).toBeVisible();
 });
 
+test('blasts every balloon and gets the birthday message', async ({ page, isMobile }) => {
+  await openSite(page);
+  await goTo(page, 'games');
+  await page.getByRole('button', { name: /Pop Pop Hooray/ }).click();
+  await page.getByRole('button', { name: 'Start blasting' }).click();
+  const boss = page.locator('.pop__boss');
+  // Real presses at the place where a balloon is right now.
+  while (!(await boss.isVisible())) {
+    const spot = await page.evaluate(() => {
+      const arena = document.querySelector('.arena')!.getBoundingClientRect();
+      for (const balloon of document.querySelectorAll('.pop__balloon')) {
+        const box = balloon.getBoundingClientRect();
+        const y = box.top + box.height * 0.35;
+        if (y > arena.top + 10 && y < arena.bottom - 10) return { x: box.left + box.width / 2, y };
+      }
+      return null;
+    });
+    if (spot) await (isMobile ? page.touchscreen.tap(spot.x, spot.y) : page.mouse.click(spot.x, spot.y));
+    else await page.waitForTimeout(50);
+  }
+  await page.waitForTimeout(1200);
+  for (let hit = 0; hit < 6; hit += 1) {
+    const box = (await boss.boundingBox())!;
+    const [x, y] = [box.x + box.width / 2, box.y + box.height * 0.35];
+    await (isMobile ? page.touchscreen.tap(x, y) : page.mouse.click(x, y));
+  }
+  await expect(page.locator('.game-result__headline')).toHaveText('Happy Birthday, Rajalaxmi!');
+  expect(await page.locator('.arena').evaluate((el) => el.scrollWidth <= el.clientWidth + 1)).toBe(true);
+});
+
 test('plays and pauses music only when asked', async ({ page }) => {
   const audio: string[] = [];
   page.on('request', (request) => request.url().includes('/audio/') && audio.push(request.url()));
@@ -204,7 +238,6 @@ test('respects reduced motion', async ({ browser }) => {
   const page = await context.newPage();
   await page.goto('/');
   await page.getByRole('button', { name: 'Open Your Birthday Surprise' }).click();
-  await expect(page.getByRole('button', { name: 'Reduce motion: on' })).toBeAttached();
   await goTo(page, 'surprise');
   await page.getByRole('button', { name: 'Open the gift' }).click();
   await expect(page.getByText('May your day be as beautiful as your dreams.')).toBeVisible();

@@ -18,7 +18,8 @@ The `.env` files are optional for local work, because every setting has a defaul
 | Command | What it does |
 | --- | --- |
 | `npm run dev` | Starts the site and the API with live reload |
-| `npm run photos` | Rebuilds the gallery from the `photos/` folder |
+| `npm run photos` | Rebuilds the **Memories** section from the `photos/` folder |
+| `npm run photos:gallery` | Rebuilds the **Gallery** section from the `gallery-photos/` folder |
 | `npm run build` | Checks the photographs and types, then builds the site into `client/dist` |
 | `npm start` | Serves the built site and the API from one server on port 5000 |
 | `npm test` | Unit and component tests (Vitest) |
@@ -40,24 +41,36 @@ npm config set cafile /path/to/company-root-ca.pem
 
 ### 1. Put in the real photographs
 
-The project currently shows the ten images that were attached when it was built. To replace them:
+The two photograph sections are separate. Each has its own folder and its own command.
+
+**Gallery section** (currently 25 sample pictures):
+
+1. Put your photographs in `gallery-photos/` and delete the ones you do not want. Any file name works. JPG, JPEG, PNG, WebP, AVIF and TIFF work.
+2. Run `npm run photos:gallery`.
+
+They appear in the order of their file names, and there can be any number of them. The titles shown on them are in `client/src/data/galleryWords.ts`. The Memories section is not touched.
+
+**Memories section** (exactly ten):
 
 1. Delete the files in `photos/`.
 2. Add your ten, named `photo-01` to `photo-10`. JPG, PNG, WebP, AVIF and TIFF work. Export iPhone HEIC files as JPG first.
 3. Run `npm run photos`.
 
-If one is missing or unreadable, the command names it and stops. The originals are never changed or published. The copies on the site are smaller and carry no location or camera data. The gallery chooses its layout from the shapes of the photographs, so portrait and landscape both work.
+If one is missing or unreadable, the command names it and stops. The originals are never changed or published. The copies on the site are smaller and carry no location or camera data. Both sections choose their layout from the shapes of the photographs, so portrait and landscape both work.
+
+`npm run photos` replaces the ten memories with whatever is in `photos/`, so only run it when that folder holds the photographs you want.
 
 ### 2. Edit the words
 
 | File in `client/src/data/` | What it holds |
 | --- | --- |
-| `memories.ts` | Heading, caption, description and crop position for each photograph |
+| `memories.ts` | Heading, caption, description and crop position for each photograph in Memories |
+| `galleryWords.ts` | A short title for each photograph in the Gallery |
 | `letter.ts` | The birthday letter and **your name** as the signature |
 | `wishes.ts` | The ten wishes behind the stars |
-| `games.ts` | Every joke, question and result in the four games |
+| `games.ts` | Every joke and result in the four games |
 
-Write a real description in `alt` for each photograph. Screen readers read it aloud. If a card cuts off a face, change that photograph's `focus`.
+Write a real description in `alt` for each photograph in Memories. Screen readers read it aloud. If a card cuts off a face, change that photograph's `focus`.
 
 ### 3. Change the music
 
@@ -111,13 +124,14 @@ Everything that starts with `VITE_` ends up in public JavaScript. Never put a se
 
 Photographs on a public website can be opened by anyone who knows or finds their address. This site asks search engines not to list it, but that is a request and not a lock. An address nobody has been told is not protection either. Only publish photographs that Rajalaxmi would be happy to see online, and take the site down when it has served its purpose. If you need real access control, put the site behind a password at the hosting level.
 
-`photos/` is excluded from Git because originals can contain location data.
+`photos/` and the pictures in `gallery-photos/` are excluded from Git because originals can contain location data.
 
 ## How it is put together
 
 ```
 client/
-  public/images/gallery/   web-ready photographs (made by npm run photos)
+  public/images/gallery/         web-ready Memories photographs (made by npm run photos)
+  public/images/gallery-photos/  web-ready Gallery photographs (made by npm run photos:gallery)
   public/audio/            background music
   src/app/                 Redux store and typed hooks
   src/features/            experience, gallery, games, music and ui slices
@@ -129,14 +143,15 @@ server/
   src/config/              environment validation
   src/routes, controllers  GET /api/health and GET /api/config
   src/middleware/          security headers, rate limit, errors, static site
-photos/                    your originals (never published)
+photos/                    your originals for Memories (never published)
+gallery-photos/            your originals for the Gallery (never published)
 scripts/                   photograph processing and checks
 e2e/                       browser tests
 ```
 
 - **3D loads after the page.** Without WebGL, or if a phone drops the 3D context, a drawn cake and gift take over.
 - **Weaker devices do less.** Phones get fewer objects and no real-time shadows, and the picture softens before it stutters. Scenes stop rendering when they are off screen.
-- **Motion can be turned off.** The site follows the device's reduced-motion setting, and the footer has its own switch.
+- **Motion can be turned off.** The site follows the device's reduced-motion setting.
 - **Games load when opened.** Each of the four is its own small download, and best scores last for the visit only.
 - **Colours live in one file.** Change the lavender theme in `client/src/styles/tokens.css`.
 - **There are no write endpoints and no database**, because nothing here needs one.

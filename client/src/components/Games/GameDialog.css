@@ -324,78 +324,175 @@
   width: 7rem;
 }
 
-/* The Very Serious Birthday Exam */
-.exam {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: safe center;
-  gap: 1.1rem;
-  padding: 1.25rem;
-  overflow-y: auto;
+/* Pop Pop Hooray */
+.pop[data-playing='true'] {
+  cursor: crosshair;
+  touch-action: none;
 }
 
-.exam__question {
-  max-width: 24ch;
-  outline: none;
-  font-size: clamp(1.55rem, 5vw, 2.2rem);
-  line-height: 1.12;
-  text-align: center;
-}
-
-.exam__answers {
-  display: grid;
-  gap: 0.6rem;
-  width: min(25rem, 100%);
-}
-
-.exam__answer {
-  min-height: 3.1rem;
-  padding: 0.7rem 1.2rem;
-  border: 2px solid #fff;
-  border-radius: 1rem;
-  background: rgb(255 249 243 / 0.75);
-  font-weight: 500;
-  text-align: left;
-  transition:
-    background-color 0.25s,
-    opacity 0.25s;
-}
-
-.exam__answer:enabled:hover {
-  background: #fff;
-}
-
-.exam__answer[data-chosen='true'] {
-  border-color: var(--violet);
-  background: #fff;
-}
-
-.exam__answer:disabled {
-  opacity: 0.5;
-  cursor: default;
-}
-
-.exam__reply {
-  display: grid;
-  place-items: center;
-  min-height: 3.4rem;
+.pop__remark {
+  position: absolute;
+  z-index: 2;
+  inset: 1rem 1rem auto;
   color: var(--accent);
   font-family: var(--font-display);
-  font-size: clamp(1.3rem, 4vw, 1.6rem);
+  font-size: clamp(1.3rem, 4vw, 1.7rem);
   font-weight: 600;
   line-height: 1.15;
   text-align: center;
   text-wrap: balance;
+  text-shadow: 0 0 0.6rem #f1e7ff, 0 0 0.6rem #f1e7ff;
+  pointer-events: none;
 }
 
-.certificate::before {
-  content: '';
+.pop__balloon,
+.pop__boss {
   position: absolute;
-  inset: 0.8rem;
-  border: 3px double var(--violet);
-  border-radius: 0.9rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.pop__balloon {
+  width: clamp(4rem, 13%, 5.4rem);
+  translate: -50% -50%;
+}
+
+.pop__balloon svg,
+.pop__boss svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+.pop__burst {
+  position: absolute;
+  z-index: 1;
   pointer-events: none;
+}
+
+.pop__burst i {
+  position: absolute;
+  width: 1rem;
+  height: 0.6rem;
+  margin: -0.3rem -0.5rem;
+  border-radius: 60% 40% 70% 30%;
+  background: var(--hue);
+  animation: pop-shard 0.6s cubic-bezier(0.1, 0.7, 0.4, 1) forwards;
+}
+
+.pop__burst b {
+  position: absolute;
+  color: var(--plum);
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  line-height: 1;
+  white-space: nowrap;
+  /* Leans away from the nearest edge, so the word is never cut off. */
+  translate: calc(var(--x) * -1%) -110%;
+  animation: pop-word 0.7s ease-out forwards;
+}
+
+@keyframes pop-shard {
+  from {
+    transform: rotate(var(--angle)) translateX(0.8rem) scale(1.3);
+  }
+  70% {
+    opacity: 1;
+  }
+  to {
+    transform: rotate(var(--angle)) translateX(var(--far)) scale(0.4);
+    opacity: 0;
+  }
+}
+
+@keyframes pop-word {
+  from {
+    transform: scale(0.4);
+  }
+  30% {
+    transform: scale(1.2);
+  }
+  70% {
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-1.8rem);
+    opacity: 0;
+  }
+}
+
+.pop__boss {
+  top: 56%;
+  left: 50%;
+  width: clamp(6.5rem, 24%, 9rem);
+  translate: -50% -50%;
+  animation: pop-boss-in 0.9s cubic-bezier(0.2, 1.3, 0.5, 1) backwards;
+}
+
+/* Swells a little with every blast. */
+.pop__swell {
+  display: block;
+  transform: scale(var(--swell));
+  transition: transform 0.35s cubic-bezier(0.3, 2.2, 0.5, 1);
+}
+
+.pop__boss svg {
+  animation: pop-wobble calc(1.5s - var(--fear) * 1.3s) ease-in-out infinite alternate;
+}
+
+@keyframes pop-boss-in {
+  from {
+    top: 130%;
+  }
+}
+
+@keyframes pop-wobble {
+  from {
+    transform: rotate(-3deg);
+  }
+  to {
+    transform: rotate(3deg);
+  }
+}
+
+.pop__boom {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  background: radial-gradient(circle, #fff 20%, #fff3cf 60%, #f7dfa8);
+  color: var(--accent);
+  font-family: var(--font-display);
+  font-size: clamp(4.5rem, 19vw, 9rem);
+  font-weight: 700;
+  animation: pop-boom 0.45s cubic-bezier(0.2, 1.8, 0.4, 1) backwards;
+}
+
+@keyframes pop-boom {
+  from {
+    font-size: 1rem;
+    opacity: 0;
+  }
+}
+
+.pop__confetti {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.pop--over .game-result__headline {
+  max-width: 11ch;
+  font-size: clamp(3rem, 11vw, 5.4rem);
+  line-height: 0.95;
+  animation: pop-boom 0.7s cubic-bezier(0.2, 1.5, 0.4, 1) backwards;
 }
 
 @media (pointer: coarse) {

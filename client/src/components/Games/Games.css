@@ -57,7 +57,7 @@
   background: linear-gradient(160deg, #e9dcfd, #c5aef0);
 }
 
-.game-art--exam {
+.game-art--pop {
   background: linear-gradient(160deg, #f6d9ea, #cfa9df);
 }
 
@@ -107,13 +107,26 @@
   transform: translateX(34%) rotate(10deg);
 }
 
-.game-art--exam svg {
-  height: 86%;
-  margin-bottom: 0.6rem;
+.game-art--pop {
+  gap: 0.2rem;
+  align-items: center;
 }
 
-.game-card:hover .game-art--exam svg {
-  transform: rotate(6deg) scale(1.06);
+.game-art--pop svg {
+  width: 27%;
+}
+
+.game-art--pop svg:nth-child(2) {
+  width: 34%;
+  margin-top: -1.6rem;
+}
+
+.game-card:hover .game-art--pop svg:nth-child(odd) {
+  transform: translateY(-10px);
+}
+
+.game-card:hover .game-art--pop svg:nth-child(2) {
+  transform: scale(1.22);
 }
 
 .flame {

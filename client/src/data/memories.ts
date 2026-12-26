@@ -1,5 +1,5 @@
 /**
- * EDIT ME: the words that go with each photograph.
+ * EDIT ME: the words that go with each photograph in the Memories section.
  *
  * One entry per photograph, in the same order as photo-01 ... photo-10.
  *   heading  short title on the memory card

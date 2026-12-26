@@ -2,7 +2,7 @@ import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { useEffect, useLayoutEffect, useRef } from 'react';
 import { useAppDispatch, useAppSelector, useReducedMotionPreference } from '../../app/hooks';
-import { photos } from '../../data/galleryData';
+import { albums } from '../../data/galleryData';
 import { lightboxClosed, photoStepped } from '../../features/gallery/gallerySlice';
 import { lockScroll } from '../../services/scrollService';
 import { Photo } from '../shared/Photo';
@@ -20,9 +20,10 @@ const fade = { enter: { opacity: 0 }, centre: { opacity: 1 }, leave: { opacity: 
 
 function LightboxDialog() {
   const dispatch = useAppDispatch();
-  const { selectedIndex, direction } = useAppSelector((s) => s.gallery);
+  const { album, selectedIndex, direction } = useAppSelector((s) => s.gallery);
   const reduced = useReducedMotionPreference();
   const dialog = useRef<HTMLDialogElement>(null);
+  const photos = albums[album];
   const photo = photos[selectedIndex]!;
 
   // A modal <dialog> keeps keyboard focus inside and hides the page from screen readers.
@@ -107,7 +108,7 @@ function LightboxDialog() {
           <ChevronLeft aria-hidden />
         </button>
         <p className="lightbox__caption" aria-live="polite">
-          <strong>{photo.heading}</strong>
+          {photo.heading && <strong>{photo.heading}</strong>}
           <span>
             {selectedIndex + 1} of {photos.length}
           </span>
