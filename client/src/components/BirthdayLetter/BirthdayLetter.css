@@ -49,11 +49,47 @@
 }
 
 .note__hint {
-  padding-bottom: 0.15rem;
-  border-bottom: 1.5px solid var(--accent);
+  display: inline-block;
+  padding: 0.75rem 1.8rem;
+  border: 1px solid #c9b6f2;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #f3edff 0%, #d9c8fa 100%);
+  color: #4b3480;
   font-size: 1.1rem;
   font-weight: 500;
-  transition: opacity 0.3s;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  user-select: none;
+  box-shadow:
+    0 6px 18px rgba(150, 120, 210, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  transition: opacity 0.3s, transform 0.25s ease, box-shadow 0.25s ease,
+    filter 0.25s ease;
+}
+
+.note__hint:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.03);
+  box-shadow:
+    0 10px 24px rgba(150, 120, 210, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.note__hint:active {
+  transform: translateY(0);
+  box-shadow:
+    0 3px 10px rgba(150, 120, 210, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .note__hint {
+    transition: opacity 0.3s;
+  }
+
+  .note__hint:hover {
+    transform: none;
+  }
 }
 
 .note__peek {
